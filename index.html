@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial Hub</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;color:#fff;
+  background: #0a0015;
+  background-image: 
+    radial-gradient(ellipse 600px 400px at 10% 20%, rgba(147,51,234,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 85% 15%, rgba(59,130,246,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 700px 400px at 50% 80%, rgba(236,72,153,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 300px at 30% 60%, rgba(34,211,238,0.06) 0%, transparent 70%),
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(180deg, #0a0015 0%, #0d001a 30%, #100020 60%, #0a0015 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  min-height: 100vh;
+}
+a{text-decoration:none;color:#fff}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, rgba(20,5,40,0.8), rgba(10,0,25,0.9));
+  border-bottom: 1px solid rgba(255,215,0,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+nav::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), rgba(147,51,234,0.3), rgba(255,215,0,0.2), transparent);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand::before {
+  content: '◈';
+  font-size: 18px;
+  -webkit-text-fill-color: initial;
+  color: rgba(255,215,0,0.4);
+}
+
+.nav-right {
+  position: relative;
+}
+
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(147,51,234,0.08));
+  border: 1px solid rgba(255,215,0,0.12);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(147,51,234,0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.menu-btn:hover::before {
+  opacity: 1;
+}
+
+.menu-btn:hover {
+  transform: scale(1.08);
+  border-color: rgba(255,215,0,0.25);
+  box-shadow: 0 4px 25px rgba(255,215,0,0.12);
+}
+
+.menu-btn:active {
+  transform: scale(0.93);
+}
+
+.menu-btn .line {
+  width: 20px;
+  height: 2px;
+  background: linear-gradient(90deg, #ffd700, #a855f7);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 8px rgba(255,215,0,0.15);
+}
+
+.menu-btn:hover .line {
+  width: 24px;
+  box-shadow: 0 0 12px rgba(255,215,0,0.25);
+}
+
+.menu-btn:hover .line:nth-child(2) {
+  width: 18px;
+}
+
+#menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 999;
+}
+
+#menu {
+  display: none;
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: linear-gradient(135deg, rgba(20,5,40,0.98), rgba(10,0,25,0.98));
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,215,0,0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 60px rgba(255,215,0,0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  min-width: 220px;
+  z-index: 1000;
+  animation: menuSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes menuSlideIn {
+  0% { opacity: 0; transform: translateY(-10px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#menu .menu-header {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,215,0,0.1);
+  margin-bottom: 12px;
+}
+
+#menu .menu-header .crown-icon {
+  font-size: 28px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+#menu .menu-header .menu-title {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+#menu .menu-header .menu-subtitle {
+  font-size: 11px;
+  color: rgba(255,215,0,0.4);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+#menu .btn {
+  display: block;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,215,0,0.1);
+  background: linear-gradient(135deg, rgba(255,215,0,0.05), rgba(147,51,234,0.05));
+  color: #ffd700;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  text-align: center;
+  cursor: pointer;
+}
+
+#menu .btn:hover {
+  background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(147,51,234,0.15));
+  border-color: rgba(255,215,0,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255,215,0,0.1);
+}
+
+#menu .btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+#menu .close-btn {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 18px;
+  color: rgba(255,215,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  font-family: Arial, sans-serif;
+}
+
+#menu .close-btn:hover {
+  color: #ffd700;
+  transform: rotate(90deg);
+}
+
+.hero {
+  text-align: center;
+  padding: 50px 20px 40px;
+  position: relative;
+}
+
+.royal-logo {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 40% 30%, #2d1a00, #0d0015 80%);
+  border-radius: 50%;
+  border: 2px solid rgba(255,215,0,0.2);
+  box-shadow: 
+    0 0 60px rgba(255,215,0,0.06),
+    0 0 120px rgba(255,215,0,0.03),
+    inset 0 0 40px rgba(255,215,0,0.04);
+  animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+  0%, 100% { box-shadow: 0 0 60px rgba(255,215,0,0.06), 0 0 120px rgba(255,215,0,0.03), inset 0 0 40px rgba(255,215,0,0.04); }
+  50% { box-shadow: 0 0 80px rgba(255,215,0,0.1), 0 0 150px rgba(255,215,0,0.05), inset 0 0 50px rgba(255,215,0,0.06); }
+}
+
+.royal-logo .crown {
+  font-size: 60px;
+  line-height: 1;
+  filter: drop-shadow(0 0 20px rgba(255,215,0,0.3));
+  animation: crownFloat 3s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.royal-logo .crown-shield {
+  position: absolute;
+  bottom: 18px;
+  font-size: 30px;
+  opacity: 0.15;
+  color: #ffd700;
+}
+
+.royal-name {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 30%, #ffd700 60%, #ffcc00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  position: relative;
+  display: inline-block;
+  text-shadow: none;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+.royal-name::before {
+  content: '◈';
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  -webkit-text-fill-color: initial;
+  color: rgba(255,215,0,0.2);
+}
+
+.royal-name::after {
+  content: '◈';
+  position: absolute;
+  right: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  -webkit-text-fill-color: initial;
+  color: rgba(255,215,0,0.2);
+}
+
+.royal-divider {
+  width: 200px;
+  height: 1px;
+  margin: 10px auto 14px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), rgba(147,51,234,0.3), rgba(255,215,0,0.2), transparent);
+  position: relative;
+}
+
+.royal-divider::before {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  color: #ffd700;
+  opacity: 0.6;
+}
+
+.hero h1 {
+  font-size: 52px;
+  margin: 10px 0 14px;
+  background: linear-gradient(135deg, #22d3ee 0%, #a855f7 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 900;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 17px;
+  letter-spacing: 1px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+  padding: 18px 24px;
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(147,51,234,0.06));
+  border: 1px solid rgba(255,215,0,0.12);
+  border-radius: 16px;
+  backdrop-filter: blur(4px);
+  color: rgba(255,255,255,0.92);
+  font-weight: 400;
+  text-shadow: 0 0 30px rgba(255,215,0,0.05);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,215,0,0.08);
+}
+
+.hero p::before {
+  content: '"';
+  font-size: 40px;
+  color: rgba(255,215,0,0.2);
+  position: absolute;
+  left: 10px;
+  top: 2px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.hero p::after {
+  content: '"';
+  font-size: 40px;
+  color: rgba(255,215,0,0.2);
+  position: absolute;
+  right: 10px;
+  bottom: -8px;
+  font-family: Georgia, serif;
+  font-weight: 700;
+}
+
+.hero-glow {
+  width: 300px;
+  height: 1px;
+  margin: 20px auto 0;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.15), rgba(147,51,234,0.2), rgba(255,215,0,0.15), transparent);
+  position: relative;
+}
+
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 5px;
+  background: rgba(255,215,0,0.3);
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+.btn{padding:10px 22px;border:1px solid #7c3aed;border-radius:12px}.grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:25px;padding:20px}
+
+.card {
+  background: radial-gradient(ellipse at 30% 20%, #1a1040, #0a0a1a 80%);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,215,0,0.08);
+  border: 1px solid rgba(255,215,0,0.06);
+}
+
+.card::before {
+  content: '✦';
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 14px;
+  color: #ffd700;
+  opacity: 0.3;
+  z-index: 5;
+  text-shadow: 0 0 20px rgba(255,215,0,0.2);
+}
+
+.card::after {
+  content: '✦';
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 14px;
+  color: #ffd700;
+  opacity: 0.3;
+  z-index: 5;
+  text-shadow: 0 0 20px rgba(255,215,0,0.2);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(255,215,0,0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,215,0,0.05), inset 0 1px 0 rgba(255,215,0,0.15);
+}
+
+.top {
+  padding: 18px 18px 20px;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(180deg, rgba(255,215,0,0.04) 0%, rgba(255,215,0,0.01) 50%, transparent 100%);
+  border-bottom: 1px solid rgba(255,215,0,0.06);
+  overflow: hidden;
+}
+
+.top::before {
+  content: '◈';
+  position: absolute;
+  font-size: 160px;
+  opacity: 0.02;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffd700;
+  font-weight: 100;
+}
+
+.title-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #1a0e00 0%, #2d1a00 50%, #1a0e00 100%);
+  color: #ffd700;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 7px 22px;
+  border-radius: 30px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  z-index: 10;
+  border: 1px solid rgba(255,215,0,0.3);
+  box-shadow: 0 0 20px rgba(255,215,0,0.1), inset 0 1px 0 rgba(255,215,0,0.2), inset 0 -1px 0 rgba(0,0,0,0.3);
+  text-shadow: 0 0 15px rgba(255,215,0,0.2);
+  margin-bottom: 16px;
+  position: relative;
+  transform: translateY(-4px);
+}
+
+.invest-label {
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: rgba(255,215,0,0.7) !important;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+.invest-label::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent);
+  margin: 10px auto 0;
+}
+
+.invest-value {
+  font-size: 48px;
+  font-weight: 900;
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  line-height: 1;
+  font-family: 'Times New Roman', Georgia, serif;
+  background: linear-gradient(180deg, #ffd700 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.content {
+  padding: 16px 20px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.06), rgba(255,215,0,0.1), rgba(255,215,0,0.06), transparent);
+}
+
+.row:hover {
+  background: rgba(255,215,0,0.03);
+  transform: translateX(4px);
+}
+
+.row .label {
+  color: rgba(255,255,255,0.35);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.row .value {
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.row .value.gold {
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255,215,0,0.1);
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 19px;
+}
+
+.row .value.green {
+  color: #34d399;
+  text-shadow: 0 0 20px rgba(52,211,153,0.1);
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 19px;
+}
+
+.icon {
+  font-size: 15px;
+  opacity: 0.35;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: sepia(0.5) brightness(0.8);
+}
+
+.row:hover .icon {
+  opacity: 1;
+  transform: scale(1.3) rotate(0deg);
+  filter: sepia(0) brightness(1);
+}
+
+.buy {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+  color: #1a0a00;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,215,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3), inset 0 -1px 0 rgba(0,0,0,0.1);
+}
+
+.buy::before {
+  content: '✦';
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+.buy::after {
+  content: '✦';
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.buy:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(255,215,0,0.3), 0 0 60px rgba(255,215,0,0.05), inset 0 1px 0 rgba(255,255,255,0.4);
+  background: linear-gradient(135deg, #daa520, #ffd700, #daa520);
+}
+
+.buy:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.features{max-width:1200px;margin:30px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:0 20px}.feature{padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.04)}footer{text-align:center;color:#bbb;padding:25px}
+
+/* ===== AUTH POPUP STYLES ===== */
+#auth-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+#auth-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  max-width: 92vw;
+  background: linear-gradient(160deg, rgba(25,8,45,0.99), rgba(8,0,22,0.99));
+  border-radius: 24px;
+  border: 1px solid rgba(255,215,0,0.18);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 80px rgba(255,215,0,0.06);
+  padding: 36px 32px 32px;
+  z-index: 2001;
+  animation: popupSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popupSlide {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+#auth-popup .auth-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 22px;
+  color: rgba(255,215,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  font-family: Arial, sans-serif;
+}
+
+#auth-popup .auth-close:hover {
+  color: #ffd700;
+  transform: rotate(90deg);
+}
+
+#auth-popup .auth-crown {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 4px;
+  display: block;
+  filter: drop-shadow(0 0 15px rgba(255,215,0,0.2));
+}
+
+#auth-popup .auth-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Times New Roman', Georgia, serif;
+  margin-bottom: 6px;
+}
+
+#auth-popup .auth-subtitle {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,215,0,0.35);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.auth-tabs {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,215,0,0.12);
+  margin-bottom: 24px;
+  background: rgba(255,255,255,0.02);
+}
+
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: rgba(255,255,255,0.3);
+  background: transparent;
+  border: none;
+}
+
+.auth-tab.active {
+  color: #ffd700;
+  background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(147,51,234,0.1));
+  box-shadow: inset 0 2px 0 #ffd700;
+}
+
+.auth-tab:hover:not(.active) {
+  color: rgba(255,215,0,0.6);
+  background: rgba(255,215,0,0.03);
+}
+
+.auth-form {
+  display: block;
+}
+
+.auth-form.hidden {
+  display: none;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  padding: 14px 16px;
+  padding-left: 42px;
+  padding-right: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,215,0,0.1);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.form-group textarea {
+  padding-left: 16px;
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-group select option {
+  background: #1a0e00;
+  color: #ffd700;
+}
+
+.form-group input::placeholder, .form-group textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.5px;
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: rgba(255,215,0,0.3);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 20px rgba(255,215,0,0.05);
+}
+
+.form-group .input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: all 0.3s ease;
+  color: #ffd700;
+  padding: 4px;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+}
+
+.pw-toggle:hover {
+  opacity: 0.8;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.auth-submit {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+  color: #1a0a00;
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(255,215,0,0.12), inset 0 1px 0 rgba(255,255,255,0.3);
+  margin-top: 4px;
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(255,215,0,0.25);
+  background: linear-gradient(135deg, #daa520, #ffd700, #daa520);
+}
+
+.auth-submit:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.auth-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+  margin: 18px 0;
+}
+
+.auth-footer-text {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.5px;
+}
+
+.auth-footer-text a {
+  color: rgba(255,215,0,0.5);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.auth-footer-text a:hover {
+  color: #ffd700;
+}
+
+/* ===== TOAST NOTIFICATION STYLES ===== */
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 380px;
+  width: 100%;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,215,0,0.15);
+  background: linear-gradient(135deg, rgba(20,5,40,0.98), rgba(10,0,25,0.98));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 30px rgba(255,215,0,0.04);
+  animation: toastSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+}
+
+.toast.error::before {
+  background: linear-gradient(180deg, #ff4444, #ff6b6b);
+}
+
+.toast.success::before {
+  background: linear-gradient(180deg, #34d399, #6ee7b7);
+}
+
+.toast.warning::before {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+}
+
+@keyframes toastSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(60px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastFadeOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(60px) scale(0.9);
+  }
+}
+
+.toast .toast-icon {
+  font-size: 22px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.toast .toast-text {
+  flex: 1;
+}
+
+.toast .toast-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.toast.error .toast-title { color: #ff6b6b; }
+.toast.success .toast-title { color: #34d399; }
+.toast.warning .toast-title { color: #fbbf24; }
+
+.toast .toast-msg {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.4;
+  letter-spacing: 0.3px;
+}
+
+.toast .toast-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.2);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px;
+  transition: all 0.3s ease;
+  font-family: Arial, sans-serif;
+}
+
+.toast .toast-close:hover {
+  color: rgba(255,255,255,0.6);
+  transform: rotate(90deg);
+}
+
+@media(max-width:700px){
+  #toast-container {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    max-width: none;
+  }
+  .toast { padding: 14px 16px; }
+}
+
+/* ===== NEW ADMIN PANEL STYLES ===== */
+#admin-login-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2002;
+  animation: fadeIn 0.3s ease;
+}
+
+#admin-login-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  max-width: 92vw;
+  background: linear-gradient(160deg, rgba(25,8,45,0.99), rgba(8,0,22,0.99));
+  border-radius: 24px;
+  border: 1px solid rgba(255,215,0,0.18);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 80px rgba(255,215,0,0.06);
+  padding: 36px 32px 32px;
+  z-index: 2003;
+  animation: popupSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#admin-login-popup .auth-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 22px;
+  color: rgba(255,215,0,0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  font-family: Arial, sans-serif;
+}
+
+#admin-login-popup .auth-close:hover {
+  color: #ffd700;
+  transform: rotate(90deg);
+}
+
+#admin-login-popup .admin-login-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffd700, #ffaa00, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: 'Times New Roman', Georgia, serif;
+  margin-bottom: 6px;
+}
+
+#admin-login-popup .admin-login-subtitle {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,215,0,0.35);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+/* ===== DASHBOARD PAGES ===== */
+.dashboard-page {
+  display: none;
+  min-height: 100vh;
+  background: #0a0015;
+  background-image: 
+    radial-gradient(ellipse 600px 400px at 10% 20%, rgba(147,51,234,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 500px at 85% 15%, rgba(59,130,246,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 700px 400px at 50% 80%, rgba(236,72,153,0.08) 0%, transparent 70%),
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(180deg, #0a0015 0%, #0d001a 30%, #100020 60%, #0a0015 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100%;
+}
+
+.dashboard-page.active {
+  display: block;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: linear-gradient(135deg, rgba(20,5,40,0.8), rgba(10,0,25,0.9));
+  border-bottom: 1px solid rgba(255,215,0,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.dash-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), rgba(147,51,234,0.3), rgba(255,215,0,0.2), transparent);
+}
+
+.dash-header .dash-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dash-header .dash-logo {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffd700, #ff8c00, #ffd700);
+  -webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+.dash-header .dash-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.dash-header .dash-user-info .profile-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(147,51,234,0.15));
+  border: 1px solid rgba(255,215,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.dash-logout {
+  padding: 10px 24px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255,50,50,0.15), rgba(200,0,0,0.1));
+  border: 1px solid rgba(255,50,50,0.25);
+  color: #ff6b6b;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dash-logout:hover {
+  background: linear-gradient(135deg, rgba(255,50,50,0.25), rgba(200,0,0,0.2));
+  border-color: rgba(255,50,50,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255,50,50,0.1);
+}
+
+.dash-logout:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.dash-container {
+  max-width: 1300px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 25px;
+}
+
+.dash-card {
+  background: radial-gradient(ellipse at 30% 20%, #1a1040, #0a0a1a 80%);
+  border-radius: 16px;
+  border: 1px solid rgba(255,215,0,0.06);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.dash-card:hover {
+  border-color: rgba(255,215,0,0.15);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+.dash-card .dash-card-header {
+  padding: 16px 20px;
+  background: linear-gradient(180deg, rgba(255,215,0,0.04) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(255,215,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dash-card .dash-card-header .card-icon {
+  font-size: 24px;
+}
+
+.dash-card .dash-card-header h3 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,215,0,0.8);
+}
+
+.dash-card .dash-card-body {
+  padding: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.dash-card .dash-card-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dash-card .dash-card-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dash-card .dash-card-body::-webkit-scrollbar-thumb {
+  background: rgba(255,215,0,0.2);
+  border-radius: 4px;
+}
+
+.dash-card .dash-card-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,215,0,0.3);
+}
+
+.dash-field {
+  margin-bottom: 16px;
+}
+
+.dash-field label {
+  display: block;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.dash-field input, .dash-field select, .dash-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,215,0,0.1);
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.dash-field textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.dash-field input:focus, .dash-field select:focus, .dash-field textarea:focus {
+  border-color: rgba(255,215,0,0.3);
+  background: rgba(255,255,255,0.06);
+}
+
+.dash-field select option {
+  background: #1a0e00;
+  color: #ffd700;
+}
+
+.dash-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #b8860b, #ffd700, #b8860b);
+  color: #1a0a00;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(255,215,0,0.12);
+  margin-top: 4px;
+}
+
+.dash-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 35px rgba(255,215,0,0.25);
+  background: linear-gradient(135deg, #daa520, #ffd700, #daa520);
+}
+
+.dash-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.dash-btn.red {
+  background: linear-gradient(135deg, #cc3333, #ff4444, #cc3333);
+  box-shadow: 0 4px 20px rgba(255,50,50,0.12);
+}
+
+.dash-btn.red:hover {
+  box-shadow: 0 10px 35px rgba(255,50,50,0.25);
+  background: linear-gradient(135deg, #dd4444, #ff5555, #dd4444);
+}
+
+.dash-btn.green {
+  background: linear-gradient(135deg, #059669, #34d399, #059669);
+  box-shadow: 0 4px 20px rgba(52,211,153,0.12);
+}
+
+.dash-btn.green:hover {
+  box-shadow: 0 10px 35px rgba(52,211,153,0.25);
+  background: linear-gradient(135deg, #10b981, #6ee7b7, #10b981);
+}
+
+.dash-item {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,215,0,0.06);
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.dash-item:hover {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,215,0,0.12);
+}
+
+.dash-item .item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.dash-item .item-row:last-child {
+  margin-bottom: 0;
+}
+
+.dash-item .item-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.dash-item .item-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.dash-item .item-value.gold {
+  color: #ffd700;
+}
+
+.dash-item .item-value.green {
+  color: #34d399;
+}
+
+.dash-item .item-value.red {
+  color: #ff6b6b;
+}
+
+.dash-item .status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.status-badge.pending {
+  background: rgba(251,191,36,0.15);
+  color: #fbbf24;
+  border: 1px solid rgba(251,191,36,0.2);
+}
+
+.status-badge.approved {
+  background: rgba(52,211,153,0.15);
+  color: #34d399;
+  border: 1px solid rgba(52,211,153,0.2);
+}
+
+.status-badge.completed {
+  background: rgba(59,130,246,0.15);
+  color: #60a5fa;
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,215,0,0.1);
+}
+
+.preview-img:hover {
+  transform: scale(1.02);
+  border-color: rgba(255,215,0,0.3);
+}
+
+/* Image Preview Modal */
+#img-preview-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(10px);
+  z-index: 3000;
+  animation: fadeIn 0.3s ease;
+}
+
+#img-preview-modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 90vw;
+  max-height: 90vh;
+  z-index: 3001;
+  animation: popupSlide 0.3s ease;
+}
+
+#img-preview-modal img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 16px;
+  border: 2px solid rgba(255,215,0,0.2);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+}
+
+.balance-display {
+  text-align: center;
+  padding: 30px;
+}
+
+.balance-display .balance-amount {
+  font-size: 48px;
+  font-weight: 900;
+  font-family: 'Times New Roman', Georgia, serif;
+  background: linear-gradient(180deg, #ffd700 0%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.balance-display .balance-label {
+  font-size: 14px;
+  color: rgba(255,215,0,0.5);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.payment-info {
+  text-align: center;
+  padding: 16px;
+  background: rgba(255,215,0,0.04);
+  border-radius: 12px;
+  border: 1px solid rgba(255,215,0,0.1);
+  margin-bottom: 16px;
+}
+
+.payment-info .payment-number {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffd700;
+  letter-spacing: 1px;
+  font-family: monospace;
+}
+
+.payment-info .payment-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+@media(max-width:700px){
+  nav{padding:12px 18px}.brand{font-size:17px;letter-spacing:2px}.menu-btn{width:38px;height:38px}.menu-btn .line{width:16px}.menu-btn:hover .line{width:20px}.menu-btn:hover .line:nth-child(2){width:14px}.hero h1{font-size:32px !important}.royal-logo{width:100px;height:100px}.royal-logo .crown{font-size:46px}.royal-name{font-size:24px;letter-spacing:4px}.royal-name::before,.royal-name::after{display:none}.hero p{font-size:15px;padding:14px 16px;max-width:95%}.grid{gap:18px;padding:10px}.invest-value{font-size:36px}.invest-label{font-size:14px !important}.title-badge{font-size:10px;padding:5px 16px;transform:translateY(-2px)}#auth-popup{padding:28px 20px 24px}
+  .dash-header{padding:12px 18px;flex-wrap:wrap;gap:10px}
+  .dash-container{grid-template-columns:1fr;padding:0 12px;gap:18px}
+  .dash-card .dash-card-body{max-height:350px}
+  .balance-display .balance-amount{font-size:36px}
+  #admin-login-popup{padding:28px 20px 24px}
+}
+
+/* ===== LANDING PAGE VISIBILITY ===== */
+#landing-page { display: block; }
+#landing-page.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING PAGE (ORIGINAL) ===== -->
+<div id="landing-page">
+<nav>
+  <div class="brand">Imperial Hub</div>
+  <div class="nav-right">
+    <button class="menu-btn" onclick="toggleMenu()">
+      <span class="line"></span>
+      <span class="line"></span>
+      <span class="line"></span>
+    </button>
+  </div>
+</nav>
+
+<div id="menu-overlay" onclick="closeMenu()"></div>
+<div id="menu">
+  <button class="close-btn" onclick="closeMenu()">✕</button>
+  <div class="menu-header">
+    <span class="crown-icon">👑</span>
+    <div class="menu-title">Admin Imperial</div>
+    <div class="menu-subtitle">✦ Control Panel ✦</div>
+  </div>
+  <a class="btn" href="#" onclick="event.preventDefault(); openAdminLogin(); closeMenu();">⚜ Admin Panel</a>
+</div>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div id="toast-container"></div>
+
+<!-- ===== AUTH POPUP ===== -->
+<div id="auth-overlay" onclick="closeAuthPopup()"></div>
+<div id="auth-popup">
+  <button class="auth-close" onclick="closeAuthPopup()">✕</button>
+  <span class="auth-crown">👑</span>
+  <div class="auth-title">Imperial Access</div>
+  <div class="auth-subtitle">✦ Secure Portal ✦</div>
+
+  <div class="auth-tabs">
+    <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+    <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Signup</button>
+  </div>
+
+  <!-- Login Form -->
+  <div class="auth-form" id="form-login">
+    <div class="form-group">
+      <span class="input-icon">👤</span>
+      <input type="text" placeholder="Full Name" id="login-name">
+    </div>
+    <div class="form-group">
+      <span class="input-icon">✉️</span>
+      <input type="email" placeholder="Email Address" id="login-email">
+    </div>
+    <div class="form-group">
+      <span class="input-icon">🔒</span>
+      <input type="password" placeholder="Password" id="login-pass">
+      <button class="pw-toggle" onclick="togglePassword('login-pass', this)" tabindex="-1">👁️</button>
+    </div>
+    <button class="auth-submit" onclick="handleUserLogin()">Login</button>
+    <div class="auth-divider"></div>
+    <div class="auth-footer-text">
+      Don't have an account? <a onclick="switchAuthTab('signup')">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- Signup Form -->
+  <div class="auth-form hidden" id="form-signup">
+    <div class="form-group">
+      <span class="input-icon">👤</span>
+      <input type="text" placeholder="Full Name" id="signup-name">
+    </div>
+    <div class="form-group">
+      <span class="input-icon">✉️</span>
+      <input type="email" placeholder="Email Address" id="signup-email">
+    </div>
+    <div class="form-group">
+      <span class="input-icon">🔒</span>
+      <input type="password" placeholder="Password" id="signup-pass">
+      <button class="pw-toggle" onclick="togglePassword('signup-pass', this)" tabindex="-1">👁️</button>
+    </div>
+    <div class="form-group">
+      <span class="input-icon">✓</span>
+      <input type="password" placeholder="Confirm Password" id="signup-confirm">
+      <button class="pw-toggle" onclick="togglePassword('signup-confirm', this)" tabindex="-1">👁️</button>
+    </div>
+    <button class="auth-submit" onclick="handleUserSignup()">Create Account</button>
+    <div class="auth-divider"></div>
+    <div class="auth-footer-text">
+      Already have an account? <a onclick="switchAuthTab('login')">Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN POPUP ===== -->
+<div id="admin-login-overlay" onclick="closeAdminLoginPopup()"></div>
+<div id="admin-login-popup">
+  <button class="auth-close" onclick="closeAdminLoginPopup()">✕</button>
+  <span class="auth-crown" style="text-align:center;display:block;font-size:38px;margin-bottom:4px;filter:drop-shadow(0 0 15px rgba(255,215,0,0.2));">⚜</span>
+  <div class="admin-login-title">Admin Login</div>
+  <div class="admin-login-subtitle">✦ Authorized Access Only ✦</div>
+  <div class="form-group">
+    <span class="input-icon">✉️</span>
+    <input type="email" placeholder="Admin Email" id="admin-email">
+  </div>
+  <div class="form-group">
+    <span class="input-icon">🔒</span>
+    <input type="password" placeholder="Admin Password" id="admin-pass">
+    <button class="pw-toggle" onclick="togglePassword('admin-pass', this)" tabindex="-1">👁️</button>
+  </div>
+  <button class="auth-submit" onclick="handleAdminLogin()">Login to Dashboard</button>
+</div>
+
+<section class="hero">
+  <div class="royal-logo">
+    <span class="crown">👑</span>
+    <span class="crown-shield">⬡</span>
+  </div>
+  <div class="royal-name">Imperial Hub</div>
+  <div class="royal-divider"></div>
+  <p>"On the occasion of Eid-ul-Adha, Imperial Hub brings you a great offer🌺<br>Complete easy tasks and earn money from the comfort of your home.<br>Create your account quickly and start earning today!"</p>
+  <div class="hero-glow"></div>
+</section>
+
+<section class='grid' id='plans'>
+<script>
+const plans = [
+  { amount: 'Rs.500',  daily: '125',  total: '3,750',    title: 'Starter' },
+  { amount: 'Rs.1,330', daily: '332',  total: '9,960',    title: 'Bronze' },
+  { amount: 'Rs.3,450', daily: '862', total: '25,860',  title: 'Silver' },
+  { amount: 'Rs.5,730', daily: '1,432', total: '42,960',  title: 'Gold' },
+  { amount: 'Rs.12,300', daily: '3,077', total: '92,910', title: 'Platinum' },
+  { amount: 'Rs.27,820', daily: '6,955', total: '208,650', title: 'Diamond' },
+  { amount: 'Rs.36,470', daily: '9,117', total: '275,310', title: 'Elite' },
+  { amount: 'Rs.47,110', daily: '11,777', total: '235,540', title: 'Royal' },
+  { amount: 'Rs.67,940', daily: '16,985', total: '509,550', title: 'Imperial' },
+  { amount: 'Rs.83,180', daily: '20,795', total: '623,850', title: 'Maharaja' },
+  { amount: 'Rs.134,720', daily: '33,680', total: '1,010,400', title: 'Sultan' },
+  { amount: 'Rs.150,000', daily: '37,500', total: '1,125,000', title: 'Emperor' }
+];
+
+document.write(plans.map(p => `
+  <div class='card'>
+    <div class='top'>
+      <div class="title-badge">✦ ${p.title} ✦</div>
+      <div class="invest-label">Imperial Hub</div>
+      <div class="invest-value">${p.amount}</div>
+    </div>
+    <div class='content'>
+      <div class='row'>
+        <span class="label">Daily Profit</span>
+        <span class="value gold">Rs.${p.daily}</span>
+        <span class='icon'>📈</span>
+      </div>
+      <div class='row'>
+        <span class="label">Total Profit</span>
+        <span class="value green">Rs.${p.total}</span>
+        <span class='icon'>💰</span>
+      </div>
+      <div class='row'>
+        <span class="label">Duration</span>
+        <span class="value">30 Days</span>
+        <span class='icon'>⏳</span>
+      </div>
+      <a href='#' class='buy' onclick="openAuthPopup(event)">Create Account</a>
+    </div>
+  </div>
+`).join(''));
+</script>
+</section>
+<section class='features'>
+<div class='feature'><h3>Secure</h3><p>100% safe & secure</p></div>
+<div class='feature'><h3>Instant Access</h3><p>Quick account activation</p></div>
+<div class='feature'><h3>24/7 Support</h3><p>We are here to help</p></div>
+<div class='feature'><h3>Trusted</h3><p>Trusted by thousands</p></div>
+</section>
+<footer>© 2026 All Rights Reserved.</footer>
+</div>
+<!-- ===== END LANDING PAGE ===== -->
+
+<!-- ===== IMAGE PREVIEW MODAL ===== -->
+<div id="img-preview-overlay" onclick="closeImgPreview()"></div>
+<div id="img-preview-modal">
+  <img id="preview-img-src" src="" alt="Preview">
+</div>
+
+<!-- ============================================================ -->
+<!-- =============== ADMIN DASHBOARD =============== -->
+<!-- ============================================================ -->
+<div class="dashboard-page" id="admin-dashboard">
+  <div class="dash-header">
+    <div class="dash-left">
+      <span style="font-size:24px;">⚜</span>
+      <span class="dash-logo">Admin Imperial Dashboard</span>
+    </div>
+    <button class="dash-logout" onclick="adminLogout()">⏻ Logout</button>
+  </div>
+
+  <div class="dash-container">
+    <!-- 1. Assignment Task Container -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">📋</span>
+        <h3>Assignment Task</h3>
+      </div>
+      <div class="dash-card-body">
+        <div class="dash-field">
+          <label>Investment Plan</label>
+          <select id="task-plan-select">
+            <option value="">Select Plan</option>
+            <option value="1">Plan 1 - Rs.500</option>
+            <option value="2">Plan 2 - Rs.1,330</option>
+            <option value="3">Plan 3 - Rs.3,450</option>
+            <option value="4">Plan 4 - Rs.5,730</option>
+            <option value="5">Plan 5 - Rs.12,300</option>
+            <option value="6">Plan 6 - Rs.27,820</option>
+            <option value="7">Plan 7 - Rs.36,470</option>
+            <option value="8">Plan 8 - Rs.47,110</option>
+            <option value="9">Plan 9 - Rs.67,940</option>
+            <option value="10">Plan 10 - Rs.83,180</option>
+            <option value="11">Plan 11 - Rs.134,720</option>
+            <option value="12">Plan 12 - Rs.150,000</option>
+          </select>
+        </div>
+        <div class="dash-field">
+          <label>Task Image</label>
+          <input type="file" id="task-image-input" accept="image/*" style="padding:10px;">
+        </div>
+        <div class="dash-field">
+          <label>Task Description</label>
+          <textarea id="task-desc" placeholder="Enter task description..."></textarea>
+        </div>
+        <button class="dash-btn" onclick="assignTask()">📌 Assign Task</button>
+      </div>
+    </div>
+
+    <!-- 2. Payment Proofs (All Accounts) -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">💳</span>
+        <h3>Payment Proofs</h3>
+      </div>
+      <div class="dash-card-body" id="payment-proofs-list">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No payment proofs yet</div>
+      </div>
+    </div>
+
+    <!-- 3. Completed Tasks -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">✅</span>
+        <h3>Completed Tasks</h3>
+      </div>
+      <div class="dash-card-body" id="completed-tasks-list">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No completed tasks yet</div>
+      </div>
+    </div>
+
+    <!-- 4. Registered Users -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">👥</span>
+        <h3>Registered Users</h3>
+      </div>
+      <div class="dash-card-body" id="registered-users-list">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No registered users yet</div>
+      </div>
+    </div>
+
+    <!-- 5. All Tasks -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">📂</span>
+        <h3>All Tasks</h3>
+      </div>
+      <div class="dash-card-body" id="all-tasks-list">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No tasks submitted yet</div>
+      </div>
+    </div>
+
+    <!-- 6. Withdraw Requests -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">💰</span>
+        <h3>Withdraw Requests</h3>
+      </div>
+      <div class="dash-card-body" id="withdraw-requests-list">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No withdrawal requests yet</div>
+      </div>
+    </div>
+
+    <!-- 7. Assign Account IDs -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">🆔</span>
+        <h3>Assign Account IDs</h3>
+      </div>
+      <div class="dash-card-body">
+        <div class="dash-field">
+          <label>User Email</label>
+          <input type="email" id="assign-id-email" placeholder="user@email.com">
+        </div>
+        <div class="dash-field">
+          <label>Account ID (1-12)</label>
+          <select id="assign-id-select">
+            <option value="">Select ID</option>
+            <option value="1">ID 1</option>
+            <option value="2">ID 2</option>
+            <option value="3">ID 3</option>
+            <option value="4">ID 4</option>
+            <option value="5">ID 5</option>
+            <option value="6">ID 6</option>
+            <option value="7">ID 7</option>
+            <option value="8">ID 8</option>
+            <option value="9">ID 9</option>
+            <option value="10">ID 10</option>
+            <option value="11">ID 11</option>
+            <option value="12">ID 12</option>
+          </select>
+        </div>
+        <button class="dash-btn green" onclick="assignAccountId()">🆔 Assign ID</button>
+        <div style="maaccrgin-top:14px;" id="assigned-ids-list">
+          <div style="text-align:center;color:rgba(255,255,255,0.3);padding:10px;font-size:13px;">No IDs assigned yet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- =============== USER DASHBOARD =============== -->
+<!-- ============================================================ -->
+<div class="dashboard-page" id="user-dashboard">
+  <div class="dash-header">
+    <div class="dash-left">
+      <div class="dash-user-info">
+        <div class="profile-icon">👤</div>
+        <span id="user-email-display">user@email.com</span>
+      </div>
+    </div>
+    <button class="dash-logout" onclick="userLogout()">⏻ Logout</button>
+  </div>
+
+  <div class="dash-container">
+    <!-- 1. Your Balance -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">💎</span>
+        <h3>Your Balance</h3>
+      </div>
+      <div class="dash-card-body">
+        <div class="balance-display">
+          <div class="balance-amount" id="user-balance">Rs. 0</div>
+          <div class="balance-label">✦ Current Balance ✦</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Withdraw Section -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">🏧</span>
+        <h3>Withdraw Funds</h3>
+      </div>
+      <div class="dash-card-body">
+        <div class="dash-field">
+          <label>Full Name</label>
+          <input type="text" id="withdraw-name" placeholder="Your full name">
+        </div>
+        <div class="dash-field">
+          <label>Account Type</label>
+          <select id="withdraw-type">
+            <option value="Easypaisa">Easypaisa</option>
+            <option value="JazzCash">JazzCash</option>
+          </select>
+        </div>
+        <div class="dash-field">
+          <label>Account Number</label>
+          <input type="text" id="withdraw-number" placeholder="03XXXXXXXXX">
+        </div>
+        <div class="dash-field">
+          <label>Amount (PKR)</label>
+          <input type="number" id="withdraw-amount" placeholder="Enter amount">
+        </div>
+        <button class="dash-btn" onclick="submitWithdraw()">💸 Submit Withdraw</button>
+      </div>
+    </div>
+
+    <!-- 3. Send Payment To / Upload Proof -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">📤</span>
+        <h3>Send Payment Proof</h3>
+      </div>
+      <div class="dash-card-body" style="max-height:500px;">
+        <div class="payment-info">
+          <div class="payment-label">Easypaisa</div>
+          <div class="payment-number">0322 8563346</div>
+        </div>
+        <div class="payment-info">
+          <div class="payment-label">JazzCash</div>
+          <div class="payment-number">0322 7976921</div>
+        </div>
+        <div class="dash-field">
+          <label>Select Investment Plan</label>
+          <select id="payment-plan-select">
+            <option value="">Select Plan</option>
+            <option value="1">Plan 1 - Rs.500</option>
+            <option value="2">Plan 2 - Rs.1,000</option>
+            <option value="3">Plan 3 - Rs.5,000</option>
+            <option value="4">Plan 4 - Rs.10,000</option>
+            <option value="5">Plan 5 - Rs.15,000</option>
+            <option value="6">Plan 6 - Rs.20,000</option>
+            <option value="7">Plan 7 - Rs.25,000</option>
+            <option value="8">Plan 8 - Rs.30,000</option>
+            <option value="9">Plan 9 - Rs.40,000</option>
+            <option value="10">Plan 10 - Rs.50,000</option>
+          </select>
+        </div>
+        <div class="dash-field">
+          <label>Upload Payment Screenshot</label>
+          <input type="file" id="payment-screenshot" accept="image/*" style="padding:10px;">
+        </div>
+        <button class="dash-btn" onclick="uploadPaymentProof()">📤 Upload Proof</button>
+
+        <div style="margin-top:20px;border-top:1px solid rgba(255,215,0,0.1);padding-top:16px;">
+          <h4 style="font-size:13px;color:rgba(255,215,0,0.5);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">My Uploads</h4>
+          <div id="my-uploads-list">
+            <div style="text-align:center;color:rgba(255,255,255,0.2);padding:10px;font-size:12px;">No uploads yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Tasks Available -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">📌</span>
+        <h3>Tasks Available</h3>
+      </div>
+      <div class="dash-card-body" id="user-tasks-available" style="max-height:450px;">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No tasks assigned yet</div>
+      </div>
+    </div>
+
+    <!-- 5. Tasks Progress -->
+    <div class="dash-card">
+      <div class="dash-card-header">
+        <span class="card-icon">📊</span>
+        <h3>Tasks Progress</h3>
+      </div>
+      <div class="dash-card-body" id="user-tasks-progress" style="max-height:450px;">
+        <div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No tasks yet</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+// ===== GLOBAL DATA STORES =====
+const AppData = {
+  users: [],
+  tasks: [],          // Admin assigned tasks
+  userTasks: [],      // User submitted tasks
+  paymentProofs: [],  // Payment screenshots from users
+  withdrawRequests: [],
+  assignedIds: [],    // { email, id }
+  balances: {},       // { email: amount }
+  currentUser: null,
+  isAdminLoggedIn: false,
+  nextTaskId: 1
+};
+
+// ===== TOAST NOTIFICATION SYSTEM =====
+function showToast(type, title, message) {
+  const container = document.getElementById('toast-container');
+  const icons = {
+    error: '❌',
+    success: '✅',
+    warning: '⚠️'
+  };
+  
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <span class="toast-icon">${icons[type] || '📢'}</span>
+    <div class="toast-text">
+      <div class="toast-title">${title}</div>
+      <div class="toast-msg">${message}</div>
+    </div>
+    <button class="toast-close" onclick="this.parentElement.remove()">✕</button>
+  `;
+  
+  container.appendChild(toast);
+  
+  setTimeout(() => {
+    if (toast.parentElement) {
+      toast.style.animation = 'toastFadeOut 0.4s ease forwards';
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 400);
+    }
+  }, 4500);
+}
+
+function toggleMenu(){
+  const m = document.getElementById('menu');
+  const overlay = document.getElementById('menu-overlay');
+  if (m.style.display === 'block') {
+    m.style.display = 'none';
+    overlay.style.display = 'none';
+  } else {
+    m.style.display = 'block';
+    overlay.style.display = 'block';
+  }
+}
+
+function closeMenu(){
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('menu-overlay').style.display = 'none';
+}
+
+// ===== AUTH POPUP (User) =====
+function openAuthPopup(e) {
+  e.preventDefault();
+  document.getElementById('auth-overlay').style.display = 'block';
+  document.getElementById('auth-popup').style.display = 'block';
+}
+
+function closeAuthPopup() {
+  document.getElementById('auth-overlay').style.display = 'none';
+  document.getElementById('auth-popup').style.display = 'none';
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+  document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('form-signup').classList.toggle('hidden', tab !== 'signup');
+}
+
+function togglePassword(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁️';
+  }
+}
+
+// ===== USER LOGIN =====
+function handleUserLogin() {
+  const name = document.getElementById('login-name').value.trim();
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  
+  if (!name) { showToast('error', '❌ Name Required', 'Kripya apna Full Name likhein'); return; }
+  if (!email || !email.includes('@') || !email.includes('.')) { showToast('error', '❌ Invalid Email', 'Kripya sahi Email Address likhein'); return; }
+  if (!pass || pass.length < 4) { showToast('error', '❌ Password Required', 'Kripya apna Password likhein'); return; }
+  
+  // Check if user exists
+  const existingUser = AppData.users.find(u => u.email === email);
+  if (!existingUser) {
+    showToast('error', '❌ Not Found', 'Account nahi mila. Pehle Signup karein');
+    return;
+  }
+  if (existingUser.password !== pass) {
+    showToast('error', '❌ Wrong Password', 'Password galat hai. Dobara koshish karein');
+    return;
+  }
+  
+  AppData.currentUser = { name: existingUser.name, email: existingUser.email };
+  if (!AppData.balances[email]) AppData.balances[email] = 0;
+  
+  showToast('success', '✅ Welcome Back!', 'Namaste, ' + name + '! Aapka login safal hua.');
+  closeAuthPopup();
+  openUserDashboard();
+}
+
+// ===== USER SIGNUP =====
+function handleUserSignup() {
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-pass').value;
+  const confirm = document.getElementById('signup-confirm').value;
+  
+  if (!name) { showToast('error', '❌ Name Required', 'Kripya apna Full Name likhein'); return; }
+  if (!email || !email.includes('@') || !email.includes('.')) { showToast('error', '❌ Invalid Email', 'Kripya sahi Email Address likhein'); return; }
+  if (!pass || pass.length < 4) { showToast('error', '❌ Password Required', 'Kripya apna Password likhein'); return; }
+  if (!confirm) { showToast('error', '❌ Confirm Password', 'Kripya Confirm Password bhi likhein'); return; }
+  if (pass !== confirm) { showToast('error', '❌ Password Mismatch', 'Aapka Confirm Password sahi nahi hai'); return; }
+  
+  // Check if already registered
+  if (AppData.users.find(u => u.email === email)) {
+    showToast('error', '❌ Already Exists', 'Yeh email pehle se registered hai. Login karein');
+    return;
+  }
+  
+  AppData.users.push({ name, email, password: pass, plan: '' });
+  AppData.balances[email] = 0;
+  AppData.currentUser = { name, email };
+  
+  showToast('success', '✅ Account Created!', 'Mubarak ho, ' + name + '! Aapka account safal ban gaya.');
+  closeAuthPopup();
+  openUserDashboard();
+}
+
+// ===== ADMIN LOGIN POPUP =====
+function openAdminLogin() {
+  document.getElementById('admin-login-overlay').style.display = 'block';
+  document.getElementById('admin-login-popup').style.display = 'block';
+}
+
+function closeAdminLoginPopup() {
+  document.getElementById('admin-login-overlay').style.display = 'none';
+  document.getElementById('admin-login-popup').style.display = 'none';
+}
+
+function handleAdminLogin() {
+  const email = document.getElementById('admin-email').value.trim();
+  const pass = document.getElementById('admin-pass').value;
+  
+  if (email === 'admin@1234.com' && pass === 'admin1234') {
+    showToast('success', '✅ Admin Access', 'Namaste Admin! Aapka login safal hua.');
+    closeAdminLoginPopup();
+    AppData.isAdminLoggedIn = true;
+    openAdminDashboard();
+  } else {
+    showToast('error', '❌ Access Denied', 'Email ya Password galat hai. Sirf authorized admin access kar sakta hai');
+  }
+}
+
+// ===== PAGE NAVIGATION =====
+function showPage(pageId) {
+  document.querySelectorAll('.dashboard-page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+}
+
+function hideLandingPage() {
+  document.getElementById('landing-page').classList.add('hidden');
+}
+
+function showLandingPage() {
+  document.getElementById('landing-page').classList.remove('hidden');
+  document.querySelectorAll('.dashboard-page').forEach(p => p.classList.remove('active'));
+}
+
+// ===== ADMIN DASHBOARD =====
+function openAdminDashboard() {
+  hideLandingPage();
+  showPage('admin-dashboard');
+  refreshAdminPanels();
+}
+
+function adminLogout() {
+  AppData.isAdminLoggedIn = false;
+  showLandingPage();
+  showToast('success', '✅ Logout', 'Admin logout safal hua');
+}
+
+function refreshAdminPanels() {
+  updatePaymentProofs();
+  updateCompletedTasks();
+  updateRegisteredUsers();
+  updateAllTasks();
+  updateWithdrawRequests();
+  updateAssignedIds();
+}
+
+// ===== ADMIN: Assign Task =====
+function assignTask() {
+  const plan = document.getElementById('task-plan-select').value;
+  const fileInput = document.getElementById('task-image-input');
+  const desc = document.getElementById('task-desc').value.trim();
+  
+  if (!plan) { showToast('error', '❌ Plan Required', 'Kripya ek investment plan select karein'); return; }
+  if (!desc) { showToast('error', '❌ Description Required', 'Kripya task description likhein'); return; }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const task = {
+      id: AppData.nextTaskId++,
+      plan: parseInt(plan),
+      description: desc,
+      image: e.target.result || '',
+      date: new Date().toLocaleDateString()
+    };
+    AppData.tasks.push(task);
+    showToast('success', '✅ Task Assigned', 'Plan ' + plan + ' ke liye task assign ho gaya');
+
+document.getElementById('task-plan-select').value = '';
+    document.getElementById('task-desc').value = '';
+    document.getElementById('task-image-input').value = '';
+    // Also refresh user dashboard if any user is logged in
+    if (AppData.currentUser) updateUserTasks();
+  };
+  
+  if (fileInput.files && fileInput.files[0]) {
+    reader.readAsDataURL(fileInput.files[0]);
+  } else {
+    // No image, still assign with empty image
+    const task = {
+      id: AppData.nextTaskId++,
+      plan: parseInt(plan),
+      description: desc,
+      image: '',
+      date: new Date().toLocaleDateString()
+    };
+    AppData.tasks.push(task);
+    showToast('success', '✅ Task Assigned', 'Plan ' + plan + ' ke liye task assign ho gaya');
+    document.getElementById('task-plan-select').value = '';
+    document.getElementById('task-desc').value = '';
+    document.getElementById('task-image-input').value = '';
+    if (AppData.currentUser) updateUserTasks();
+  }
+}
+
+// ===== ADMIN: Payment Proofs =====
+function updatePaymentProofs() {
+  const container = document.getElementById('payment-proofs-list');
+  if (AppData.paymentProofs.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No payment proofs yet</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.paymentProofs.map((p, idx) => {
+    const approved = p.status === 'approved';
+    return `
+      <div class="dash-item">
+        <div class="item-row">
+          <span class="item-label">User</span>
+          <span class="item-value">${p.email}</span>
+        </div>
+        <div class="item-row">
+          <span class="item-label">Plan</span>
+          <span class="item-value gold">Plan ${p.plan}</span>
+        </div>
+        ${p.screenshot ? `<div class="item-row"><span class="item-label">Screenshot</span><img src="${p.screenshot}" class="preview-img" onclick="openImgPreview('${p.screenshot}')"></div>` : ''}
+        <div class="item-row">
+          <span class="item-label">Status</span>
+          <span class="status-badge ${approved ? 'approved' : 'pending'}">${approved ? '✅ Approved' : '⏳ Pending'}</span>
+        </div>
+        ${!approved ? `<button class="dash-btn green" style="margin-top:8px;padding:8px;" onclick="approvePayment(${idx})">✓ Approve</button>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function approvePayment(idx) {
+  AppData.paymentProofs[idx].status = 'approved';
+  // Update user balance based on plan amount
+  const proof = AppData.paymentProofs[idx];
+  const planAmounts = {1:500,2:1000,3:5000,4:10000,5:15000,6:20000,7:25000,8:30000,9:40000,10:50000};
+  const amount = planAmounts[proof.plan] || 0;
+  if (!AppData.balances[proof.email]) AppData.balances[proof.email] = 0;
+  AppData.balances[proof.email] += amount;
+  
+  showToast('success', '✅ Approved', 'Payment proof approved! Rs.' + amount + ' added to user balance');
+  updatePaymentProofs();
+  if (AppData.currentUser && AppData.currentUser.email === proof.email) {
+    updateUserBalance();
+  }
+}
+
+// ===== ADMIN: Completed Tasks =====
+function updateCompletedTasks() {
+  const container = document.getElementById('completed-tasks-list');
+  const completed = AppData.userTasks.filter(t => t.status === 'completed');
+  
+  if (completed.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No completed tasks yet</div>';
+    return;
+  }
+  
+  container.innerHTML = completed.map(t => `
+    <div class="dash-item">
+      <div class="item-row">
+        <span class="item-label">User</span>
+        <span class="item-value">${t.email}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Task</span>
+        <span class="item-value">${t.description}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Status</span>
+        <span class="status-badge completed">✅ Completed</span>
+      </div>
+      ${t.screenshot ? `<div class="item-row"><span class="item-label">Submission</span><img src="${t.screenshot}" class="preview-img" onclick="openImgPreview('${t.screenshot}')"></div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ===== ADMIN: Registered Users =====
+function updateRegisteredUsers() {
+  const container = document.getElementById('registered-users-list');
+  if (AppData.users.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No registered users yet</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.users.map(u => {
+    const assignedId = AppData.assignedIds.find(a => a.email === u.email);
+    return `
+      <div class="dash-item">
+        <div class="item-row">
+          <span class="item-label">Name</span>
+          <span class="item-value">${u.name}</span>
+        </div>
+        <div class="item-row">
+          <span class="item-label">Email</span>
+          <span class="item-value gold">${u.email}</span>
+        </div>
+        <div class="item-row">
+          <span class="item-label">Plan</span>
+          <span class="item-value">${u.plan ? 'Plan ' + u.plan : 'Not selected'}</span>
+        </div>
+        <div class="item-row">
+          <span class="item-label">Balance</span>
+          <span class="item-value green">Rs. ${(AppData.balances[u.email] || 0).toLocaleString()}</span>
+        </div>
+        ${assignedId ? `<div class="item-row"><span class="item-label">Account ID</span><span class="item-value" style="color:#a855f7;">#${assignedId.id}</span></div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== ADMIN: All Tasks =====
+function updateAllTasks() {
+  const container = document.getElementById('all-tasks-list');
+  if (AppData.userTasks.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No tasks submitted yet</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.userTasks.map(t => `
+    <div class="dash-item">
+      <div class="item-row">
+        <span class="item-label">User</span>
+        <span class="item-value">${t.email}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Task</span>
+        <span class="item-value">${t.description}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Status</span>
+        <span class="status-badge ${t.status === 'completed' ? 'completed' : 'pending'}">${t.status === 'completed' ? '✅ Completed' : '⏳ Pending'}</span>
+      </div>
+      ${t.screenshot ? `<div class="item-row"><span class="item-label">Submission</span><img src="${t.screenshot}" class="preview-img" onclick="openImgPreview('${t.screenshot}')"></div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ===== ADMIN: Withdraw Requests =====
+function updateWithdrawRequests() {
+  const container = document.getElementById('withdraw-requests-list');
+  if (AppData.withdrawRequests.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No withdrawal requests yet</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.withdrawRequests.map(w => `
+    <div class="dash-item">
+      <div class="item-row">
+        <span class="item-label">User</span>
+        <span class="item-value">${w.email}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Name</span>
+        <span class="item-value">${w.fullName}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Account</span>
+        <span class="item-value">${w.type} - ${w.number}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Amount</span>
+        <span class="item-value gold">Rs. ${w.amount}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Status</span>
+        <span class="status-badge pending">⏳ Pending</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== ADMIN: Assign Account IDs =====
+function assignAccountId() {
+  const email = document.getElementById('assign-id-email').value.trim();
+  const id = document.getElementById('assign-id-select').value;
+  
+  if (!email) { showToast('error', '❌ Email Required', 'Kripya user email likhein'); return; }
+  if (!id) { showToast('error', '❌ ID Required', 'Kripya ek ID select karein'); return; }
+  
+  // Check if user exists
+  const userExists = AppData.users.find(u => u.email === email);
+  if (!userExists) {
+    showToast('error', '❌ User Not Found', 'Yeh email registered nahi hai');
+    return;
+  }
+  
+  // Check if ID already assigned
+  const existing = AppData.assignedIds.find(a => a.id === parseInt(id));
+  if (existing) {
+    showToast('error', '❌ ID Taken', 'ID ' + id + ' already assigned to ' + existing.email);
+    return;
+  }
+  
+  // Remove old ID for this user if any
+  const oldIdx = AppData.assignedIds.findIndex(a => a.email === email);
+  if (oldIdx > -1) AppData.assignedIds.splice(oldIdx, 1);
+  
+  AppData.assignedIds.push({ email, id: parseInt(id) });
+  
+  showToast('success', '✅ ID Assigned', 'Account ID #' + id + ' assigned to ' + email);
+  document.getElementById('assign-id-email').value = '';
+  document.getElementById('assign-id-select').value = '';
+  updateAssignedIds();
+  updateRegisteredUsers();
+}
+
+function updateAssignedIds() {
+  const container = document.getElementById('assigned-ids-list');
+  if (AppData.assignedIds.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:10px;font-size:13px;">No IDs assigned yet</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.assignedIds.map(a => `
+    <div class="dash-item" style="padding:10px;margin-bottom:8px;">
+      <div class="item-row">
+        <span class="item-label">Email</span>
+        <span class="item-value" style="font-size:13px;">${a.email}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Account ID</span>
+        <span class="item-value" style="color:#a855f7;font-size:18px;">#${a.id}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== IMAGE PREVIEW =====
+function openImgPreview(src) {
+  document.getElementById('preview-img-src').src = src;
+  document.getElementById('img-preview-overlay').style.display = 'block';
+  document.getElementById('img-preview-modal').style.display = 'block';
+}
+
+function closeImgPreview() {
+  document.getElementById('img-preview-overlay').style.display = 'none';
+  document.getElementById('img-preview-modal').style.display = 'none';
+}
+
+// ===============================================================
+// =============== USER DASHBOARD FUNCTIONS ===============
+// ===============================================================
+
+function openUserDashboard() {
+  hideLandingPage();
+  showPage('user-dashboard');
+  document.getElementById('user-email-display').textContent = AppData.currentUser.email;
+  updateUserBalance();
+  updateUserTasks();
+  updateUserTaskProgress();
+  updateMyUploads();
+}
+
+function userLogout() {
+  AppData.currentUser = null;
+  showLandingPage();
+  showToast('success', '✅ Logout', 'Aap logout ho gaye hain');
+}
+
+function updateUserBalance() {
+  const email = AppData.currentUser.email;
+  const balance = AppData.balances[email] || 0;
+  document.getElementById('user-balance').textContent = 'Rs. ' + balance.toLocaleString();
+}
+
+// ===== USER: Submit Withdraw =====
+function submitWithdraw() {
+  const name = document.getElementById('withdraw-name').value.trim();
+  const type = document.getElementById('withdraw-type').value;
+  const number = document.getElementById('withdraw-number').value.trim();
+  const amount = document.getElementById('withdraw-amount').value;
+  
+  if (!name) { showToast('error', '❌ Name Required', 'Kripya apna Full Name likhein'); return; }
+  if (!number || number.length < 10) { showToast('error', '❌ Invalid Number', 'Kripya sahi account number likhein (03XXXXXXXXX)'); return; }
+  if (!amount || parseInt(amount) <= 0) { showToast('error', '❌ Invalid Amount', 'Kripya sahi amount likhein'); return; }
+  
+  const email = AppData.currentUser.email;
+  const balance = AppData.balances[email] || 0;
+  
+  if (parseInt(amount) > balance) {
+    showToast('error', '❌ Insufficient Balance', 'Aapke balance mein itna paisa nahi hai. Balance: Rs. ' + balance.toLocaleString());
+    return;
+  }
+  
+  // Deduct from balance
+  AppData.balances[email] = balance - parseInt(amount);
+  
+  // Add withdraw request
+  AppData.withdrawRequests.push({
+    email: email,
+    fullName: name,
+    type: type,
+    number: number,
+    amount: parseInt(amount),
+    date: new Date().toLocaleString(),
+    status: 'pending'
+  });
+  
+  showToast('success', '✅ Request Submitted', 'Please wait just 15 minutes. Aapka withdraw request submit ho gaya hai.');
+  
+  document.getElementById('withdraw-name').value = '';
+  document.getElementById('withdraw-number').value = '';
+  document.getElementById('withdraw-amount').value = '';
+  
+  updateUserBalance();
+  
+  // Auto message to admin
+  if (AppData.isAdminLoggedIn) {
+    updateWithdrawRequests();
+  }
+}
+
+// ===== USER: Upload Payment Proof =====
+function uploadPaymentProof() {
+  const plan = document.getElementById('payment-plan-select').value;
+  const fileInput = document.getElementById('payment-screenshot');
+  
+  if (!plan) { showToast('error', '❌ Plan Required', 'Kripya investment plan select karein'); return; }
+  if (!fileInput.files || !fileInput.files[0]) { showToast('error', '❌ Screenshot Required', 'Kripya payment screenshot upload karein'); return; }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    AppData.paymentProofs.push({
+      email: AppData.currentUser.email,
+      plan: parseInt(plan),
+      screenshot: e.target.result,
+      status: 'pending',
+      date: new Date().toLocaleString()
+    });
+    
+    showToast('success', '✅ Uploaded', 'Payment proof upload ho gaya. Admin verification ka intezaar karein');
+    document.getElementById('payment-plan-select').value = '';
+    document.getElementById('payment-screenshot').value = '';
+    updateMyUploads();
+    
+    if (AppData.isAdminLoggedIn) {
+      updatePaymentProofs();
+    }
+  };
+  reader.readAsDataURL(fileInput.files[0]);
+}
+
+function updateMyUploads() {
+  const container = document.getElementById('my-uploads-list');
+  const email = AppData.currentUser.email;
+  const myProofs = AppData.paymentProofs.filter(p => p.email === email);
+  
+  if (myProofs.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.2);padding:10px;font-size:12px;">No uploads yet</div>';
+    return;
+  }
+  
+  container.innerHTML = myProofs.map(p => `
+    <div class="dash-item" style="padding:10px;margin-bottom:8px;">
+      <div class="item-row">
+        <span class="item-label">Plan</span>
+        <span class="item-value gold">Plan ${p.plan}</span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Status</span>
+        <span class="status-badge ${p.status === 'approved' ? 'approved' : 'pending'}">${p.status === 'approved' ? '✅ Approved' : '⏳ Pending'}</span>
+      </div>
+      ${p.screenshot ? `<div class="item-row"><span class="item-label">Screenshot</span><img src="${p.screenshot}" class="preview-img" onclick="openImgPreview('${p.screenshot}')" style="max-height:80px;"></div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ===== USER: Tasks Available & Progress =====
+function updateUserTasks() {
+  const container = document.getElementById('user-tasks-available');
+  const email = AppData.currentUser.email;
+  
+  if (AppData.tasks.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No tasks assigned yet</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.tasks.map((task, idx) => {
+    // Check if already completed by this user
+    const alreadyDone = AppData.userTasks.find(t => t.taskId === task.id && t.email === email && t.status === 'completed');
+    if (alreadyDone) return '';
+    
+    return `
+      <div class="dash-item">
+        <div class="item-row">
+          <span class="item-label">Task #${task.id}</span>
+          <span class="item-value gold">Plan ${task.plan}</span>
+        </div>
+        <div class="item-row">
+          <span class="item-label">Description</span>
+          <span class="item-value" style="font-size:13px;">${task.description}</span>
+        </div>
+        ${task.image ? `<div class="item-row"><span class="item-label">Image</span><img src="${task.image}" class="preview-img" onclick="openImgPreview('${task.image}')" style="max-height:80px;"></div>` : ''}
+        <div style="margin-top:10px;">
+          <input type="file" accept="image/*" id="task-complete-file-${task.id}" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,215,0,0.1);background:rgba(255,255,255,0.04);color:#fff;margin-bottom:8px;box-sizing:border-box;">
+          <button class="dash-btn" style="padding:10px;font-size:13px;" onclick="completeTask(${task.id})">✓ Complete Task</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  // If all done
+  if (container.innerHTML.trim() === '') {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,215,0,0.4);padding:20px;font-size:14px;">✓ All tasks completed! Shabash!</div>';
+  }
+}
+
+function completeTask(taskId) {
+  const fileInput = document.getElementById('task-complete-file-' + taskId);
+  const email = AppData.currentUser.email;
+  const task = AppData.tasks.find(t => t.id === taskId);
+  
+  if (!task) { showToast('error', '❌ Error', 'Task nahi mila'); return; }
+  
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+    showToast('error', '❌ Screenshot Required', 'Kripya task completion screenshot upload karein');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    AppData.userTasks.push({
+      taskId: taskId,
+      email: email,
+      description: task.description,
+      screenshot: e.target.result,
+      status: 'completed',
+      date: new Date().toLocaleString()
+    });
+    
+    showToast('success', '✅ Task Completed!', 'Aapne task #' + taskId + ' complete kar liya! Admin ko notification bhej diya gaya');
+    updateUserTasks();
+    updateUserTaskProgress();
+    
+    if (AppData.isAdminLoggedIn) {
+      updateCompletedTasks();
+      updateAllTasks();
+    }
+  };
+  reader.readAsDataURL(fileInput.files[0]);
+}
+
+function updateUserTaskProgress() {
+  const container = document.getElementById('user-tasks-progress');
+  const email = AppData.currentUser.email;
+  
+  const completed = AppData.userTasks.filter(t => t.email === email);
+  
+  if (completed.length === 0 && AppData.tasks.length === 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,0.3);padding:20px;font-size:13px;">No tasks yet</div>';
+    return;
+  }
+  
+  if (completed.length === 0 && AppData.tasks.length > 0) {
+    container.innerHTML = '<div style="text-align:center;color:rgba(255,215,0,0.4);padding:20px;font-size:14px;">📋 Tasks available! Above section mein tasks complete karein</div>';
+    return;
+  }
+  
+  container.innerHTML = AppData.tasks.map(task => {
+    const myTask = AppData.userTasks.find(t => t.taskId === task.id && t.email === email);
+    const isDone = myTask && myTask.status === 'completed';
+    
+    return `
+      <div class="dash-item" style="${isDone ? 'border-color:rgba(52,211,153,0.2);' : ''}">
+        <div class="item-row">
+          <span class="item-label">Task #${task.id}</span>
+          <span class="item-value gold">Plan ${task.plan}</span>
+        </div>
+        <div class="item-row">
+          <span class="item-label">Status</span>
+          <span class="status-badge ${isDone ? 'completed' : 'pending'}">${isDone ? '✅ Completed' : '⏳ Pending'}</span>
+        </div>
+        ${isDone ? `<div class="item-row"><span class="item-label">Submitted</span><span class="item-value" style="font-size:12px;color:rgba(255,255,255,0.4);">${myTask.date}</span></div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+// ===== INIT: Keyboard and click helpers =====
+document.addEventListener('click', function(e) {
+  // Close menu when clicking outside
+  const menu = document.getElementById('menu');
+  const menuBtn = document.querySelector('.menu-btn');
+  if (menu.style.display === 'block' && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+    closeMenu();
+  }
+});
+
+// Enter key support for admin login
+document.getElementById('admin-pass').addEventListener('keyup', function(e) {
+  if (e.key === 'Enter') handleAdminLogin();
+});
+document.getElementById('admin-email').addEventListener('keyup', function(e) {
+  if (e.key === 'Enter') handleAdminLogin();
+});
+
+// Enter key for user login
+document.getElementById('login-pass').addEventListener('keyup', function(e) {
+  if (e.key === 'Enter') handleUserLogin();
+});
+
+// Enter key for user signup
+document.getElementById('signup-confirm').addEventListener('keyup', function(e) {
+  if (e.key === 'Enter') handleUserSignup();
+});
+
+console.log('🏰 Smart Universe System Dashboard Loaded');
+console.log('👑 Admin Credentials: admin@1234.com / admin1234');
+</script>
+
+</body>
+</html>
